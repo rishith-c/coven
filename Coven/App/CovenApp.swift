@@ -21,6 +21,7 @@ struct CovenApp: App {
     }()
 
     @State private var projectStore = ProjectStore()
+    @State private var showOnboarding = !CovenSettings.onboardingComplete
 
     var body: some Scene {
         WindowGroup {
@@ -28,6 +29,19 @@ struct CovenApp: App {
                 .environment(projectStore)
                 .preferredColorScheme(.dark)
                 .frame(minWidth: 960, minHeight: 600)
+                .sheet(isPresented: $showOnboarding) {
+                    OnboardingView(
+                        onComplete: { showOnboarding = false },
+                        onAddProject: {
+                            let store = projectStore
+                            let context = modelContainer.mainContext
+                            Task { @MainActor in
+                                await store.pickAndAddProject(context: context)
+                            }
+                        }
+                    )
+                    .interactiveDismissDisabled()
+                }
         }
         .modelContainer(modelContainer)
         .windowStyle(.hiddenTitleBar)
@@ -44,6 +58,12 @@ struct CovenApp: App {
                 }
                 .keyboardShortcut("n", modifiers: .command)
             }
+            CovenCommands()
+        }
+
+        Settings {
+            CovenSettingsView()
+                .preferredColorScheme(.dark)
         }
     }
 }

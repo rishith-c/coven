@@ -59,3 +59,39 @@ SwiftData's `\.modelContext` is automatically injected by `.modelContainer(_:)` 
 ## 2026-05-07 — Color token naming: bare names, except where they shadow SwiftUI
 
 Tokens are exposed as `Color.canvas0`, `Color.ink0`, etc. — namespaced by being on `Color`, no `coven` prefix needed. Exception: `Color.accent` was renamed to `Color.covenAccent` (and `Color.accentDim` → `Color.covenAccentDim`) because `Color.accentColor` is a system property and the visual proximity of `Color.accent` vs `Color.accentColor` is a footgun. Status tokens kept their bare names (`statusLive`, etc.) since SwiftUI has no equivalents to shadow.
+
+## 2026-05-07 — Doc chat via `claude` subprocess, not Anthropic API
+
+The PRD chat and design chat both edit `docs/PRD.md` and `docs/DESIGN.md` by spawning the user's installed `claude` CLI binary as a subprocess (`claude -p --output-format stream-json`). We never call the Anthropic API directly.
+
+Why subprocess: (1) the user already has Claude Code authenticated via `~/.claude/.credentials.json` — spawning `-p` runs against their existing Max subscription, so they pay nothing extra and we never touch their tokens; (2) calling the API would require either proxying their OAuth token (TOS-violating, fragile) or having them add a second API key (annoying, costs more); (3) using the same subprocess model for doc chat and the upcoming full agent sessions gives one mental model end-to-end.
+
+`ClaudeDocAgent` (at `Services/ClaudeDocAgent.swift`) finds the `claude` binary by checking common install paths then falling back to a login-shell `which`. It returns an `AsyncStream<StreamEvent>` parsed from the NDJSON stdout. Each user message spawns a fresh subprocess — no conversation history is carried between calls, the doc file on disk is always the source of truth. If `claude` isn't on `PATH`, the chat panel shows a banner and disables input; the rest of the app is unaffected.
+
+## 2026-05-07 — Doc chat panel is ephemeral, file is the artifact
+
+Chat messages in the PRD/Design panel are held in memory only — not persisted to SwiftData or to disk. Closing the panel clears the transcript. The user's artifact is the doc file, not the conversation. This matches the "shared context = file on disk" mental model: every subprocess call reads the doc fresh, so there's no context drift between calls.
+
+## 2026-05-07 — Worktree lifecycle managed by `actor WorktreeManager`
+
+Each agent session gets its own git worktree at `~/Library/Application Support/Coven/Worktrees/<projectId>/<sessionId>/`. Branches are named `coven/<8-char-uuid-prefix>`. The manager is an `actor` because worktree creation involves sequential git operations that must not interleave. Removal checks for uncommitted changes before pruning. Merge to main uses `--ff-only` so it never creates merge commits the user didn't expect. Orphan detection parses `git worktree list --porcelain` and compares against known session IDs.
+
+## 2026-05-07 — Single-host terminal pattern for SwiftTerm
+
+SwiftUI's identity system destroys and recreates `NSViewRepresentable` views on state changes. A PTY-backed terminal view cannot survive that — the process is killed, the scrollback is lost. Solution: a single `TerminalHostView` (AppKit `NSView`) owns all `CovenTerminalView` instances as subviews. The SwiftUI `AgentTerminalContainer` wraps this host and calls `showTerminal(for:)` on update, toggling visibility rather than creating/destroying views. This preserves process state and scrollback across tab switches.
+
+## 2026-05-07 — Cross-agent inbox is opt-in, never auto-delivered
+
+Agents write to each other's inbox JSONL files. Coven never auto-delivers messages by typing them into a recipient's PTY. The user must always confirm cross-agent sends. This prevents agent-to-agent message loops and keeps the human in control. Mention parsing (`@slug`) surfaces a toast but doesn't auto-send.
+
+## 2026-05-07 — WorktreeManager accepts primitives, not model objects
+
+Swift 6's strict concurrency checking prohibits sending `@Model` objects (which are `@MainActor`-isolated) across actor boundaries. `WorktreeManager` is an `actor` for serializing git operations. The fix: all public methods accept `UUID` and `URL` values extracted on the caller's side, not the model objects themselves. This keeps the actor's isolation clean and avoids `sending` errors without resorting to `@unchecked Sendable`.
+
+## 2026-05-07 — Onboarding as file-presence flag, not UserDefaults
+
+Onboarding completion is tracked via a flag file at `~/Library/Application Support/Coven/onboarding-complete` rather than a UserDefaults key. The file approach survives defaults-domain resets and is trivially inspectable from a terminal (`ls ~/Library/Application\ Support/Coven/onboarding-complete`). `CovenSettings.onboardingComplete` is a static computed property that checks/creates this file.
+
+## 2026-05-07 — Diagnostics bundle sanitizes user paths
+
+The diagnostics bundle generator (`Cmd+Option+Shift+L`) never includes raw filesystem paths or project names. CLI detection results report versions but redact install paths. The bundle zips a sanitized `system-info.json` and the app log file, deposited on the Desktop. No telemetry or crash reporting ships by default — if added later, it must be opt-in with default OFF.

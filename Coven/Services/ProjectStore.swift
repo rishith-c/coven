@@ -131,6 +131,9 @@ final class ProjectStore {
 
         Self.appendGitignoreLine(".coven/", at: rootURL)
 
+        try? ConventionsRenderer.syncConventions(at: rootURL)
+        try? SkillInstaller.installCovenSkills(at: rootURL)
+
         return Project(
             id: projectId,
             name: rootURL.lastPathComponent,

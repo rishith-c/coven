@@ -19,6 +19,24 @@ enum AgentKind: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    var icon: String {
+        switch self {
+        case .claude: return "sparkles"
+        case .codex:  return "command"
+        case .gemini: return "star.fill"
+        case .cursor: return "cursorarrow"
+        }
+    }
+
+    var installHint: String {
+        switch self {
+        case .claude: return "npm i -g @anthropic-ai/claude-code"
+        case .codex:  return "npm i -g @openai/codex"
+        case .gemini: return "npm i -g @anthropic-ai/gemini-cli"
+        case .cursor: return "Install from cursor.com"
+        }
+    }
+
     /// The shell command Coven spawns for this agent.
     var binaryName: String {
         switch self {

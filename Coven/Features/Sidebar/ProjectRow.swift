@@ -22,7 +22,7 @@ struct ProjectRow: View {
             store.touchOpened(project, context: context)
         } label: {
             HStack(spacing: Spacing.s8) {
-                StatusDot(status: aggregatedStatus, hasUnread: project.unreadCount > 0)
+                StatusDot(status: aggregatedStatus, hasUnread: hasAnyUnread)
 
                 if renaming {
                     TextField("", text: $draftName)
@@ -101,6 +101,10 @@ struct ProjectRow: View {
         if project.sessions.contains(where: { $0.status == .error }) { return .error }
         if project.sessions.contains(where: { $0.status == .live }) { return .live }
         return .idle
+    }
+
+    private var hasAnyUnread: Bool {
+        project.sessions.contains(where: { $0.hasUnread })
     }
 
     private func commitRename() {

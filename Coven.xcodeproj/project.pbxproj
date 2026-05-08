@@ -10,46 +10,88 @@
 		0BA7B3ECB46D924F2F30D2E6 /* ProjectRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5EE433FF03BCA5BB88CF171 /* ProjectRow.swift */; };
 		0EA77F5C005C82EB12B7B848 /* AgentSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2245C2A9958CDE984ADB1D3E /* AgentSession.swift */; };
 		28E8F4F1E05576D0C9646D60 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = 82790DE6803EDDBE69B2D2D3 /* SwiftTerm */; };
+		387BDD5BABE90B33AF4EDF8C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B40CED21378CC58490B95A1 /* SettingsView.swift */; };
 		38E5435D6A76B205D3CCAF88 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BABDDED77754EF7CAA6A39A /* SidebarView.swift */; };
+		3CA725EA38DCCE81AB03BC7E /* InboxMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD2E282533FFEE896912EFC5 /* InboxMessage.swift */; };
+		3EA07A0DC141E23352392AA9 /* ConventionsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1011DD855A824ACBD84AF99 /* ConventionsRenderer.swift */; };
+		3F84C3028F7C670EE95E691A /* CLIDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB66259451FC79AC0B3B2065 /* CLIDetector.swift */; };
+		417C37B2FF2C7E1E765ADB67 /* DocChatPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CDA39B32C98356F7C592D69 /* DocChatPanel.swift */; };
+		42D383FA092D745BFCD518C4 /* NewSessionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF5E191CEFE13B9B8923EC14 /* NewSessionPicker.swift */; };
 		4BD711FAE549E1BCF86EF88A /* Radius.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D03247F3E255F417D9649F /* Radius.swift */; };
+		55441422389FC077331A3F0B /* SkillInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F9B70D6D129C00B0E93E76 /* SkillInstaller.swift */; };
+		568F2379C954D163C58A6B15 /* AgentTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 740B96F4BBD32ADA2E152D1A /* AgentTabBar.swift */; };
 		5C651767B65F17490A56F51B /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B76131628BEFE22D17A45F9 /* ProjectStore.swift */; };
 		627E389F8471FF45FE704A00 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C3468EC13B4B4E3B391E1846 /* Assets.xcassets */; };
 		6B8D5371DDBDD9817CD233AB /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = D64CB6E9A37771FCC5BD7DF3 /* Typography.swift */; };
+		6BEE85DF9C05BDF8DF5B27EE /* InboxDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 105CC35C408E7294296F4822 /* InboxDrawer.swift */; };
+		73723CC155CD68A7666E9A5B /* CovenSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE1243F93E86E2CFD34F9B8 /* CovenSettings.swift */; };
 		79BD1DF2546DBA3B8B6759B9 /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A460DD2BABB9DB273E79178 /* Project.swift */; };
 		91207B4E298CEBA095E89AAD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D7AFB8927A8FA9A00EF2FC1 /* RootView.swift */; };
 		94A0EE55C21A2056C201959B /* Materials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB6D2DA9535498043EFAAD0 /* Materials.swift */; };
 		94B0DEF04676629094E6E900 /* CovenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BAB623033356FB7F36E7CE /* CovenApp.swift */; };
+		A0158925249BF78542A42586 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902195DED5DD357F371122D5 /* DiagnosticsView.swift */; };
+		B192BEAB0BA2A2EBAA8BE1C4 /* AgentTerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5015AE921197A43E07D34B /* AgentTerminalView.swift */; };
+		BE51A5FF80AB74A36EB91E15 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9198CD2144E471786BF824 /* OnboardingView.swift */; };
+		BFC309593D8DA37747AF656A /* AppIconGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1933918EED2C45AB9F25EA55 /* AppIconGenerator.swift */; };
 		C1E75B9226A6E833C2891C8F /* WindowAccessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 363A66BFC785C24888EE48CD /* WindowAccessor.swift */; };
+		C70D45488E881125D01C78BC /* DiffSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E09BDB7062C6466DE33F72B /* DiffSheet.swift */; };
 		CB44891F771177ECFC7A8A0A /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E6A9A639047D408B4FAB70 /* Spacing.swift */; };
 		CBB4758DC866B4C35B7009B9 /* AgentKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633F00DF7CDA4A697C1EB4E2 /* AgentKind.swift */; };
+		CC9B3D7EB4AF49372B9D6525 /* TranscriptWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6272C32DE1B41072B821B701 /* TranscriptWriter.swift */; };
 		CDA290C5FCE60C8742580A96 /* SessionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D3CFBAE5B42886E3B09F06 /* SessionStatus.swift */; };
 		D0CFF278689040B4E0DFE963 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F136FAC5AADB6F24B49A1BC1 /* Motion.swift */; };
 		D7E06D56F8D332E1A0521CF7 /* ProjectWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F423F8BE396AA92412B458 /* ProjectWorkspaceView.swift */; };
+		DE007AC91771E5C727756C3E /* CovenCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0832BCCFC4C988376F814D /* CovenCommands.swift */; };
+		DE95302BC14B8840E7B309BC /* ClaudeDocAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A742CB397DBF8AEF763CF518 /* ClaudeDocAgent.swift */; };
+		F5A4FE51D35473DBA7487B38 /* ProjectContextPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95FA143830D5D1321F905CA2 /* ProjectContextPanel.swift */; };
 		F76DF9D125E8C267D1B23B8C /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9667899E7A3649502F883C6D /* Colors.swift */; };
 		F7844E0ABE3F91CAB6C36F4F /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F835248DCBB4A4D9EB25F25 /* WelcomeView.swift */; };
+		F7D09808F2C456EDF4194C5C /* InboxBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF9270911C42ED7FD7976B66 /* InboxBus.swift */; };
+		FFBF3E5FD58F6D833D5C4DDA /* WorktreeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7B0B4574A6233FBC0FF233 /* WorktreeManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		01E6A9A639047D408B4FAB70 /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
+		0B40CED21378CC58490B95A1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		0BB6D2DA9535498043EFAAD0 /* Materials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Materials.swift; sourceTree = "<group>"; };
+		105CC35C408E7294296F4822 /* InboxDrawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxDrawer.swift; sourceTree = "<group>"; };
 		10D3CFBAE5B42886E3B09F06 /* SessionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStatus.swift; sourceTree = "<group>"; };
 		1538CF7AEBB6B7D8A9653672 /* Coven.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Coven.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1933918EED2C45AB9F25EA55 /* AppIconGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconGenerator.swift; sourceTree = "<group>"; };
 		1B76131628BEFE22D17A45F9 /* ProjectStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStore.swift; sourceTree = "<group>"; };
+		1F0832BCCFC4C988376F814D /* CovenCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CovenCommands.swift; sourceTree = "<group>"; };
 		2245C2A9958CDE984ADB1D3E /* AgentSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSession.swift; sourceTree = "<group>"; };
+		2CDA39B32C98356F7C592D69 /* DocChatPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocChatPanel.swift; sourceTree = "<group>"; };
 		2D7AFB8927A8FA9A00EF2FC1 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		363A66BFC785C24888EE48CD /* WindowAccessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowAccessor.swift; sourceTree = "<group>"; };
+		3CE1243F93E86E2CFD34F9B8 /* CovenSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CovenSettings.swift; sourceTree = "<group>"; };
 		5BABDDED77754EF7CAA6A39A /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		6272C32DE1B41072B821B701 /* TranscriptWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptWriter.swift; sourceTree = "<group>"; };
 		633F00DF7CDA4A697C1EB4E2 /* AgentKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentKind.swift; sourceTree = "<group>"; };
+		740B96F4BBD32ADA2E152D1A /* AgentTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTabBar.swift; sourceTree = "<group>"; };
+		75F9B70D6D129C00B0E93E76 /* SkillInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillInstaller.swift; sourceTree = "<group>"; };
 		7A460DD2BABB9DB273E79178 /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
+		7C7B0B4574A6233FBC0FF233 /* WorktreeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorktreeManager.swift; sourceTree = "<group>"; };
+		8E09BDB7062C6466DE33F72B /* DiffSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffSheet.swift; sourceTree = "<group>"; };
 		8F835248DCBB4A4D9EB25F25 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		902195DED5DD357F371122D5 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
+		95FA143830D5D1321F905CA2 /* ProjectContextPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectContextPanel.swift; sourceTree = "<group>"; };
 		9667899E7A3649502F883C6D /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		A742CB397DBF8AEF763CF518 /* ClaudeDocAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeDocAgent.swift; sourceTree = "<group>"; };
+		AF5E191CEFE13B9B8923EC14 /* NewSessionPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSessionPicker.swift; sourceTree = "<group>"; };
 		B5EE433FF03BCA5BB88CF171 /* ProjectRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectRow.swift; sourceTree = "<group>"; };
+		BF9270911C42ED7FD7976B66 /* InboxBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxBus.swift; sourceTree = "<group>"; };
 		C3468EC13B4B4E3B391E1846 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C4D03247F3E255F417D9649F /* Radius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Radius.swift; sourceTree = "<group>"; };
 		D2F423F8BE396AA92412B458 /* ProjectWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectWorkspaceView.swift; sourceTree = "<group>"; };
 		D64CB6E9A37771FCC5BD7DF3 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		DD2E282533FFEE896912EFC5 /* InboxMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxMessage.swift; sourceTree = "<group>"; };
+		E1011DD855A824ACBD84AF99 /* ConventionsRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConventionsRenderer.swift; sourceTree = "<group>"; };
 		E7BAB623033356FB7F36E7CE /* CovenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CovenApp.swift; sourceTree = "<group>"; };
+		ED5015AE921197A43E07D34B /* AgentTerminalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTerminalView.swift; sourceTree = "<group>"; };
+		ED9198CD2144E471786BF824 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		F136FAC5AADB6F24B49A1BC1 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		FB66259451FC79AC0B3B2065 /* CLIDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIDetector.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,7 +109,14 @@
 		1BD315779FDC1E664754E46F /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				43A1B76E6150C0A2E62129AC /* AgentSession */,
+				494032A5098A5EBE5766C295 /* Diagnostics */,
+				B9632FD3C39745A764E138FF /* Inbox */,
+				A2D77627DE84165CC21494FE /* Onboarding */,
+				BD173B67AB77B1D1B4E89312 /* ProjectContext */,
+				99F29992B4688B2E338CF423 /* ProjectDocChat */,
 				D3AC6639647FF79D06468185 /* ProjectWorkspace */,
+				9B8A615E7F2EA805BDD7F1DB /* Settings */,
 				5FFBC32AFC1CE75F5D055C04 /* Sidebar */,
 			);
 			path = Features;
@@ -84,6 +133,22 @@
 				D64CB6E9A37771FCC5BD7DF3 /* Typography.swift */,
 			);
 			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		43A1B76E6150C0A2E62129AC /* AgentSession */ = {
+			isa = PBXGroup;
+			children = (
+				ED5015AE921197A43E07D34B /* AgentTerminalView.swift */,
+			);
+			path = AgentSession;
+			sourceTree = "<group>";
+		};
+		494032A5098A5EBE5766C295 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				902195DED5DD357F371122D5 /* DiagnosticsView.swift */,
+			);
+			path = Diagnostics;
 			sourceTree = "<group>";
 		};
 		57B4FBA49D55B76BE4F63D98 /* Coven */ = {
@@ -111,7 +176,9 @@
 		6EDF26C10D578BE32300982D /* App */ = {
 			isa = PBXGroup;
 			children = (
+				1933918EED2C45AB9F25EA55 /* AppIconGenerator.swift */,
 				E7BAB623033356FB7F36E7CE /* CovenApp.swift */,
+				1F0832BCCFC4C988376F814D /* CovenCommands.swift */,
 				2D7AFB8927A8FA9A00EF2FC1 /* RootView.swift */,
 				363A66BFC785C24888EE48CD /* WindowAccessor.swift */,
 			);
@@ -121,7 +188,15 @@
 		76067DD6506948AC04D1AE30 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				A742CB397DBF8AEF763CF518 /* ClaudeDocAgent.swift */,
+				FB66259451FC79AC0B3B2065 /* CLIDetector.swift */,
+				E1011DD855A824ACBD84AF99 /* ConventionsRenderer.swift */,
+				3CE1243F93E86E2CFD34F9B8 /* CovenSettings.swift */,
+				BF9270911C42ED7FD7976B66 /* InboxBus.swift */,
 				1B76131628BEFE22D17A45F9 /* ProjectStore.swift */,
+				75F9B70D6D129C00B0E93E76 /* SkillInstaller.swift */,
+				6272C32DE1B41072B821B701 /* TranscriptWriter.swift */,
+				7C7B0B4574A6233FBC0FF233 /* WorktreeManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -139,10 +214,51 @@
 			children = (
 				633F00DF7CDA4A697C1EB4E2 /* AgentKind.swift */,
 				2245C2A9958CDE984ADB1D3E /* AgentSession.swift */,
+				DD2E282533FFEE896912EFC5 /* InboxMessage.swift */,
 				7A460DD2BABB9DB273E79178 /* Project.swift */,
 				10D3CFBAE5B42886E3B09F06 /* SessionStatus.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		99F29992B4688B2E338CF423 /* ProjectDocChat */ = {
+			isa = PBXGroup;
+			children = (
+				2CDA39B32C98356F7C592D69 /* DocChatPanel.swift */,
+			);
+			path = ProjectDocChat;
+			sourceTree = "<group>";
+		};
+		9B8A615E7F2EA805BDD7F1DB /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				0B40CED21378CC58490B95A1 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		A2D77627DE84165CC21494FE /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				ED9198CD2144E471786BF824 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		B9632FD3C39745A764E138FF /* Inbox */ = {
+			isa = PBXGroup;
+			children = (
+				105CC35C408E7294296F4822 /* InboxDrawer.swift */,
+			);
+			path = Inbox;
+			sourceTree = "<group>";
+		};
+		BD173B67AB77B1D1B4E89312 /* ProjectContext */ = {
+			isa = PBXGroup;
+			children = (
+				95FA143830D5D1321F905CA2 /* ProjectContextPanel.swift */,
+			);
+			path = ProjectContext;
 			sourceTree = "<group>";
 		};
 		CB3971D19C7C6C5DA09E5CA8 /* Resources */ = {
@@ -156,6 +272,9 @@
 		D3AC6639647FF79D06468185 /* ProjectWorkspace */ = {
 			isa = PBXGroup;
 			children = (
+				740B96F4BBD32ADA2E152D1A /* AgentTabBar.swift */,
+				8E09BDB7062C6466DE33F72B /* DiffSheet.swift */,
+				AF5E191CEFE13B9B8923EC14 /* NewSessionPicker.swift */,
 				D2F423F8BE396AA92412B458 /* ProjectWorkspaceView.swift */,
 				8F835248DCBB4A4D9EB25F25 /* WelcomeView.swift */,
 			);
@@ -248,22 +367,43 @@
 			files = (
 				CBB4758DC866B4C35B7009B9 /* AgentKind.swift in Sources */,
 				0EA77F5C005C82EB12B7B848 /* AgentSession.swift in Sources */,
+				568F2379C954D163C58A6B15 /* AgentTabBar.swift in Sources */,
+				B192BEAB0BA2A2EBAA8BE1C4 /* AgentTerminalView.swift in Sources */,
+				BFC309593D8DA37747AF656A /* AppIconGenerator.swift in Sources */,
+				3F84C3028F7C670EE95E691A /* CLIDetector.swift in Sources */,
+				DE95302BC14B8840E7B309BC /* ClaudeDocAgent.swift in Sources */,
 				F76DF9D125E8C267D1B23B8C /* Colors.swift in Sources */,
+				3EA07A0DC141E23352392AA9 /* ConventionsRenderer.swift in Sources */,
 				94B0DEF04676629094E6E900 /* CovenApp.swift in Sources */,
+				DE007AC91771E5C727756C3E /* CovenCommands.swift in Sources */,
+				73723CC155CD68A7666E9A5B /* CovenSettings.swift in Sources */,
+				A0158925249BF78542A42586 /* DiagnosticsView.swift in Sources */,
+				C70D45488E881125D01C78BC /* DiffSheet.swift in Sources */,
+				417C37B2FF2C7E1E765ADB67 /* DocChatPanel.swift in Sources */,
+				F7D09808F2C456EDF4194C5C /* InboxBus.swift in Sources */,
+				6BEE85DF9C05BDF8DF5B27EE /* InboxDrawer.swift in Sources */,
+				3CA725EA38DCCE81AB03BC7E /* InboxMessage.swift in Sources */,
 				94A0EE55C21A2056C201959B /* Materials.swift in Sources */,
 				D0CFF278689040B4E0DFE963 /* Motion.swift in Sources */,
+				42D383FA092D745BFCD518C4 /* NewSessionPicker.swift in Sources */,
+				BE51A5FF80AB74A36EB91E15 /* OnboardingView.swift in Sources */,
 				79BD1DF2546DBA3B8B6759B9 /* Project.swift in Sources */,
+				F5A4FE51D35473DBA7487B38 /* ProjectContextPanel.swift in Sources */,
 				0BA7B3ECB46D924F2F30D2E6 /* ProjectRow.swift in Sources */,
 				5C651767B65F17490A56F51B /* ProjectStore.swift in Sources */,
 				D7E06D56F8D332E1A0521CF7 /* ProjectWorkspaceView.swift in Sources */,
 				4BD711FAE549E1BCF86EF88A /* Radius.swift in Sources */,
 				91207B4E298CEBA095E89AAD /* RootView.swift in Sources */,
 				CDA290C5FCE60C8742580A96 /* SessionStatus.swift in Sources */,
+				387BDD5BABE90B33AF4EDF8C /* SettingsView.swift in Sources */,
 				38E5435D6A76B205D3CCAF88 /* SidebarView.swift in Sources */,
+				55441422389FC077331A3F0B /* SkillInstaller.swift in Sources */,
 				CB44891F771177ECFC7A8A0A /* Spacing.swift in Sources */,
+				CC9B3D7EB4AF49372B9D6525 /* TranscriptWriter.swift in Sources */,
 				6B8D5371DDBDD9817CD233AB /* Typography.swift in Sources */,
 				F7844E0ABE3F91CAB6C36F4F /* WelcomeView.swift in Sources */,
 				C1E75B9226A6E833C2891C8F /* WindowAccessor.swift in Sources */,
+				FFBF3E5FD58F6D833D5C4DDA /* WorktreeManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -358,7 +498,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.coven.macOS;
 				PRODUCT_NAME = Coven;
 				SDKROOT = macosx;
@@ -387,7 +527,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.coven.macOS;
 				PRODUCT_NAME = Coven;
 				SDKROOT = macosx;

@@ -14,6 +14,8 @@ final class AgentSession {
     var branchName: String
     var createdAt: Date
     var lastActiveAt: Date
+    var sortIndex: Int
+    var hasUnread: Bool
 
     var agentKind: AgentKind {
         get { AgentKind(rawValue: agentKindRaw) ?? .claude }
@@ -34,7 +36,9 @@ final class AgentSession {
         branchName: String,
         createdAt: Date = .now,
         lastActiveAt: Date = .now,
-        status: SessionStatus = .idle
+        status: SessionStatus = .idle,
+        sortIndex: Int = 0,
+        hasUnread: Bool = false
     ) {
         self.id = id
         self.project = project
@@ -45,6 +49,8 @@ final class AgentSession {
         self.createdAt = createdAt
         self.lastActiveAt = lastActiveAt
         self.statusRaw = status.rawValue
+        self.sortIndex = sortIndex
+        self.hasUnread = hasUnread
     }
 
     var worktreeURL: URL { URL(fileURLWithPath: worktreePath) }
