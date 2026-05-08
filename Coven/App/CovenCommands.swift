@@ -33,6 +33,11 @@ struct CovenCommands: Commands {
                 actions?.toggleContext()
             }
 
+            Button("Toggle Sidebar") {
+                actions?.toggleSidebar()
+            }
+            .keyboardShortcut("\\", modifiers: .command)
+
             Divider()
 
             Button("Next Tab") {
@@ -76,6 +81,7 @@ struct CovenActionValues {
     var prevTab: () -> Void = {}
     var switchToTab: (Int) -> Void = { _ in }
     var showDiagnostics: () -> Void = {}
+    var toggleSidebar: () -> Void = {}
 }
 
 struct CovenActionsKey: FocusedValueKey {

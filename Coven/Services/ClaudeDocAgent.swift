@@ -208,10 +208,19 @@ final class ClaudeDocAgent {
 // MARK: - Process holder (Sendable wrapper for cross-isolation access)
 
 private final class ProcessHolder: @unchecked Sendable {
-    var process: Process?
+    private let lock = NSLock()
+    private var _process: Process?
+
+    var process: Process? {
+        get { lock.lock(); defer { lock.unlock() }; return _process }
+        set { lock.lock(); _process = newValue; lock.unlock() }
+    }
 
     func terminate() {
-        process?.terminate()
-        process = nil
+        lock.lock()
+        let proc = _process
+        _process = nil
+        lock.unlock()
+        proc?.terminate()
     }
 }

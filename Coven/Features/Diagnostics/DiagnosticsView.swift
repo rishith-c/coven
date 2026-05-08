@@ -56,7 +56,24 @@ struct DiagnosticsView: View {
     }
 
     private func loadLog() {
-        logContent = (try? String(contentsOf: logFileURL, encoding: .utf8)) ?? ""
+        guard let handle = try? FileHandle(forReadingFrom: logFileURL) else {
+            logContent = ""
+            return
+        }
+        defer { try? handle.close() }
+        let maxBytes = 512 * 1024
+        let fileSize = handle.seekToEndOfFile()
+        if fileSize > maxBytes {
+            handle.seek(toFileOffset: fileSize - UInt64(maxBytes))
+            if let data = try? handle.readToEnd(), let str = String(data: data, encoding: .utf8) {
+                logContent = "…(truncated to last 512 KB)\n\n" + str
+            }
+        } else {
+            handle.seek(toFileOffset: 0)
+            if let data = try? handle.readToEnd(), let str = String(data: data, encoding: .utf8) {
+                logContent = str
+            }
+        }
     }
 
     private func revealLog() {

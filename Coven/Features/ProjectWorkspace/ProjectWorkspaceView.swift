@@ -25,6 +25,7 @@ struct ProjectWorkspaceView: View {
     @State private var inboxMessages: [InboxMessage] = []
     @State private var inboxBus = InboxBus()
     @State private var showDiagnostics = false
+    @State private var sessionError: String? = nil
 
     private var sessions: [AgentSession] { project.sessions }
 
@@ -178,6 +179,14 @@ struct ProjectWorkspaceView: View {
             DiagnosticsView()
                 .frame(minWidth: 600, minHeight: 400)
         }
+        .alert("Couldn't start the agent", isPresented: Binding(
+            get: { sessionError != nil },
+            set: { if !$0 { sessionError = nil } }
+        )) {
+            Button("OK") { sessionError = nil }
+        } message: {
+            Text(sessionError ?? "")
+        }
     }
 
     private func switchTab(offset: Int) {
@@ -325,7 +334,7 @@ struct ProjectWorkspaceView: View {
                     selectedSessionID = sid
                 }
             } catch {
-                print("Failed to create session: \(error)")
+                sessionError = error.localizedDescription
             }
         }
     }

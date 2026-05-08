@@ -99,9 +99,22 @@ enum CLIDetector {
             proc.standardOutput = pipe
             proc.standardError = Pipe()
 
+            let resumed = UnsafeMutablePointer<Bool>.allocate(capacity: 1)
+            resumed.initialize(to: false)
+
+            func resumeOnce(_ value: String?) {
+                if !resumed.pointee {
+                    resumed.pointee = true
+                    continuation.resume(returning: value)
+                }
+            }
+
             let timer = DispatchSource.makeTimerSource()
             timer.schedule(deadline: .now() + 2)
-            timer.setEventHandler { proc.terminate() }
+            timer.setEventHandler {
+                proc.terminate()
+                resumeOnce(nil)
+            }
             timer.resume()
 
             do {
@@ -109,18 +122,21 @@ enum CLIDetector {
                 proc.waitUntilExit()
             } catch {
                 timer.cancel()
-                continuation.resume(returning: nil)
+                resumeOnce(nil)
+                resumed.deallocate()
                 return
             }
             timer.cancel()
 
             guard proc.terminationStatus == 0 else {
-                continuation.resume(returning: nil)
+                resumeOnce(nil)
+                resumed.deallocate()
                 return
             }
             let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8)?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
-            continuation.resume(returning: output)
+            resumeOnce(output)
+            resumed.deallocate()
         }
     }
 }

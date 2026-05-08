@@ -16,7 +16,11 @@ struct CovenApp: App {
         do {
             return try ModelContainer(for: schema, configurations: config)
         } catch {
-            return try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            do {
+                return try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            } catch {
+                fatalError("SwiftData schema is invalid — cannot create even an in-memory container: \(error)")
+            }
         }
     }()
 

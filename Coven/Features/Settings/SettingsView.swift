@@ -7,12 +7,14 @@ struct CovenSettingsView: View {
                 .tabItem { Label("General", systemImage: "gearshape") }
             AgentsTab()
                 .tabItem { Label("Agents", systemImage: "terminal") }
+            SkillsTab()
+                .tabItem { Label("Skills", systemImage: "sparkles") }
             NotificationsTab()
                 .tabItem { Label("Notifications", systemImage: "bell") }
             AboutTab()
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
-        .frame(width: 480, height: 360)
+        .frame(width: 480, height: 400)
     }
 }
 
@@ -96,6 +98,55 @@ private struct AgentsTab: View {
     }
 }
 
+// MARK: - Skills
+
+private struct SkillsTab: View {
+    @State private var skillPackage = ""
+    @State private var isInstalling = false
+    @State private var installResult: String? = nil
+
+    var body: some View {
+        Form {
+            Section("Installed Skills") {
+                Text("Skills are installed per-project inside .claude/skills/")
+                    .font(.covenLabel)
+                    .foregroundStyle(Color.ink2)
+                Text("Open a project and use the Context Panel to view its skills.")
+                    .font(.covenLabel)
+                    .foregroundStyle(Color.ink2)
+            }
+
+            Section("Install Skill (active project)") {
+                HStack {
+                    TextField("Package name (e.g. pbakaus/impeccable)", text: $skillPackage)
+                        .font(.covenMono)
+                        .textFieldStyle(.roundedBorder)
+                    Button("Install") { installSkill() }
+                        .disabled(skillPackage.isEmpty || isInstalling)
+                }
+                if let result = installResult {
+                    Text(result)
+                        .font(.covenLabel)
+                        .foregroundStyle(result.hasPrefix("Installed") ? Color.statusLive : Color.statusError)
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+
+    private func installSkill() {
+        let pkg = skillPackage.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !pkg.isEmpty else { return }
+        isInstalling = true
+        installResult = nil
+        Task {
+            let ok = await SkillInstaller.installThirdPartySkill(name: pkg, package: pkg, at: URL(fileURLWithPath: "."))
+            isInstalling = false
+            installResult = ok ? "Installed \(pkg)" : "Failed to install \(pkg)"
+        }
+    }
+}
+
 // MARK: - Notifications
 
 private struct NotificationsTab: View {
@@ -131,10 +182,16 @@ private struct AboutTab: View {
                 .foregroundStyle(Color.ink1)
 
             VStack(alignment: .leading, spacing: Spacing.s4) {
-                Text("Built with:")
+                Text("Credits:")
                     .font(.covenLabel)
                     .foregroundStyle(Color.ink2)
-                Text("SwiftTerm · Claude Code · macOS Tahoe")
+                Text("SwiftTerm (PTY hosting) · Anthropic / Claude Code")
+                    .font(.covenLabel)
+                    .foregroundStyle(Color.ink2)
+                Text("Impeccable · Emil Kowalski's design-eng skill")
+                    .font(.covenLabel)
+                    .foregroundStyle(Color.ink2)
+                Text("Conductor (architectural inspiration) · macOS Tahoe")
                     .font(.covenLabel)
                     .foregroundStyle(Color.ink2)
             }

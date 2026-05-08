@@ -6,6 +6,7 @@ final class TranscriptWriter: @unchecked Sendable {
     private let fileHandle: FileHandle?
     private var buffer = Data()
     private let bufferThreshold = 1024
+    private let lock = NSLock()
 
     init(sessionID: UUID, worktreeURL: URL) {
         let dir = worktreeURL
@@ -23,26 +24,32 @@ final class TranscriptWriter: @unchecked Sendable {
     }
 
     func write(_ data: ArraySlice<UInt8>, direction: Direction) {
+        lock.lock()
         buffer.append(contentsOf: data)
-        guard buffer.count >= bufferThreshold else { return }
-        flush(direction: direction)
+        let shouldFlush = buffer.count >= bufferThreshold
+        lock.unlock()
+        if shouldFlush { flush(direction: direction) }
     }
 
     func flush(direction: Direction) {
-        guard !buffer.isEmpty else { return }
+        lock.lock()
+        guard !buffer.isEmpty else { lock.unlock(); return }
         let encoded = buffer.base64EncodedString()
+        let count = buffer.count
+        buffer.removeAll(keepingCapacity: true)
+        lock.unlock()
+
         let line: [String: Any] = [
             "ts": ISO8601DateFormatter().string(from: .now),
             "dir": direction.rawValue,
             "data": encoded,
-            "bytes": buffer.count,
+            "bytes": count,
         ]
         if let json = try? JSONSerialization.data(withJSONObject: line),
            var str = String(data: json, encoding: .utf8) {
             str += "\n"
             fileHandle?.write(str.data(using: .utf8) ?? Data())
         }
-        buffer.removeAll(keepingCapacity: true)
     }
 
     deinit {

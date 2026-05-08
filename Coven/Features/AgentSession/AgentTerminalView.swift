@@ -24,9 +24,16 @@ class CovenTerminalView: LocalProcessTerminalView {
     override func processTerminated(_ source: LocalProcess, exitCode: Int32?) {
         transcriptWriter?.flush(direction: .stdout)
         idleTimer?.invalidate()
+        idleTimer = nil
         let status: SessionStatus = (exitCode ?? 0) == 0 ? .archived : .error
         onStatusChange?(status)
         super.processTerminated(source, exitCode: exitCode)
+    }
+
+    override func removeFromSuperview() {
+        idleTimer?.invalidate()
+        idleTimer = nil
+        super.removeFromSuperview()
     }
 
     private func notifyActivity() {
