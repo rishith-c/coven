@@ -20,7 +20,7 @@ A developer who already pays for Claude Max and ChatGPT (and possibly Cursor or 
 
 ## 5. The core mental model
 - A **project** is a folder + a git repo + a `.coven/` directory holding the PRD, design system, agent inboxes, and per-session metadata.
-- Inside a project, each **agent session** runs in its own git worktree, so file edits are physically isolated.
+- Each **agent session** runs in its own git worktree under `~/Library/Application Support/Coven/Worktrees/<projectId>/<sessionId>/` — *outside* the repo so `git status` in the user's main checkout stays clean.
 - Every agent session, on launch, has a generated rules-file (`CLAUDE.md` etc.) at its worktree root that points to `docs/PRD.md` and `docs/DESIGN.md` — the canonical, single-source documents.
 - Cross-agent messages flow through `.coven/inboxes/<agent>.jsonl` files: append-only, line-delimited JSON. An agent writes to peer inboxes; the peer's UI surfaces unread messages.
 
@@ -73,15 +73,14 @@ A developer who already pays for Claude Max and ChatGPT (and possibly Cursor or 
 ```
 <project-root>/
 ├── .git/
-├── .coven/
+├── .coven/                     # gitignored
 │   ├── settings.json           # per-project Coven settings
-│   ├── inboxes/
+│   ├── inboxes/                # cross-agent message bus
 │   │   ├── claude.jsonl
 │   │   ├── codex.jsonl
 │   │   ├── gemini.jsonl
 │   │   └── cursor.jsonl
-│   └── worktrees/
-│       └── <session-id>/       # one git worktree per session
+│   └── sessions/               # per-session metadata + transcript.jsonl
 ├── docs/
 │   ├── PRD.md
 │   ├── DESIGN.md
@@ -101,8 +100,9 @@ A developer who already pays for Claude Max and ChatGPT (and possibly Cursor or 
 ```
 
 **Coven app data (under `~/Library/Application Support/Coven/`):**
-- SwiftData store for project list and session metadata.
-- Bundled skills source-of-truth (copied from app bundle into projects on first use).
+- `Coven.store` — SwiftData store for project list and session metadata.
+- `Worktrees/<projectId>/<sessionId>/` — git worktrees. Live *outside* the repo so the user's `git status` is unaffected by Coven's parallel sessions.
+- Bundled skills source-of-truth (copied from app bundle into project worktrees on first use).
 
 ## 9. Visual language
 Arc-inspired translucent black with aerogel highlights, generous whitespace, and type-driven hierarchy. Liquid Glass material on every elevated surface — sidebar, tab bar, segmented control, chat composer, onboarding cards — using SwiftUI's native `.glassEffect()` and `GlassEffectContainer` rather than custom `.ultraThinMaterial` views. The accent is a single **sapphire** token, applied sparingly: active tab indicator, primary button fill, focus ring, unread badge dot. Text is white at high contrast against deep-black glass. Motion is restrained — Emil's vocabulary applies: 200–350 ms for major transitions, 150–250 ms for micro-interactions, ease-out for entrances, ease-in-out for shape morphs. `docs/DESIGN.md` (Prompt 2) elaborates with concrete tokens, components, and motion specs.

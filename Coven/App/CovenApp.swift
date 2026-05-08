@@ -1,18 +1,49 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct CovenApp: App {
+    private let modelContainer: ModelContainer = {
+        let schema = Schema([Project.self, AgentSession.self])
+        let storeURL = URL.applicationSupportDirectory
+            .appendingPathComponent("Coven", isDirectory: true)
+            .appendingPathComponent("Coven.store", isDirectory: false)
+        try? FileManager.default.createDirectory(
+            at: storeURL.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        let config = ModelConfiguration(schema: schema, url: storeURL)
+        do {
+            return try ModelContainer(for: schema, configurations: config)
+        } catch {
+            return try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        }
+    }()
+
+    @State private var projectStore = ProjectStore()
+
     var body: some Scene {
         WindowGroup {
             RootView()
+                .environment(projectStore)
                 .preferredColorScheme(.dark)
                 .frame(minWidth: 960, minHeight: 600)
         }
+        .modelContainer(modelContainer)
         .windowStyle(.hiddenTitleBar)
         .windowToolbarStyle(.unifiedCompact(showsTitle: false))
         .defaultSize(width: 1280, height: 800)
         .commands {
-            CommandGroup(replacing: .newItem) {}
+            CommandGroup(replacing: .newItem) {
+                Button("New Project…") {
+                    let store = projectStore
+                    let context = modelContainer.mainContext
+                    Task { @MainActor in
+                        await store.pickAndAddProject(context: context)
+                    }
+                }
+                .keyboardShortcut("n", modifiers: .command)
+            }
         }
     }
 }

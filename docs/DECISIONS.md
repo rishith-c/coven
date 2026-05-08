@@ -34,6 +34,28 @@ The first build painted the workspace with a solid `canvas/2` background. Result
 
 The DESIGN.md layering section was rewritten to encode this. `.ultraThinMaterial` is now permitted **only** at the window-chassis layer; floating chrome must still use `.glassEffect()` so it morphs.
 
+## 2026-05-07 — Worktrees live outside the repo
+
+The first PRD draft had agent worktrees at `<project-root>/.coven/worktrees/<sessionId>/`. The user's main checkout would then list those worktrees in `git status` (or worse, treat them as nested-repo noise) and accidentally diff Coven's parallel work into the human's commits. Pivoted: worktrees live at `~/Library/Application Support/Coven/Worktrees/<projectId>/<sessionId>/`. The user's repo stays Coven-clean. This is the same pattern Conductor.app uses, and matches macOS conventions for app-managed-but-user-facing data.
+
+`docs/PRD.md` sections 5 and 8 updated to match. The `.coven/` directory inside the repo now only holds `settings.json`, `inboxes/`, and `sessions/` (per-session metadata + transcripts) — not worktrees.
+
+## 2026-05-07 — `AgentKind` is `claude/codex/gemini/cursor`, not `opencode`
+
+The user's Prompt 1 interview answer selected Claude Code + Codex + Gemini + Cursor agent and explicitly *excluded* OpenCode. The Prompt 3 instructions showed `case claude, codex, gemini, opencode` as an example — that example contradicts the PRD. The PRD wins. v1 ships with the four interview-selected agents; OpenCode is a v2 candidate.
+
+## 2026-05-07 — `ProjectStore` is `@Observable @MainActor`, injected as plain `@State` on the App
+
+SwiftData's `\.modelContext` is automatically injected by `.modelContainer(_:)` and reaches both views and `.commands { … }`. Application-level state objects, however, do not — `.environment(_:)` on `RootView` is invisible to a Scene-level `.commands` block, so a `NewProjectCommand` struct that read `@Environment(ProjectStore.self)` crashed at launch with "No Observable object of type ProjectStore found." The fix: hold `projectStore` as `@State` on the `App` itself, and inline the `Cmd+N` `Button` directly inside `.commands { CommandGroup(replacing: .newItem) { … } }` so it captures the store by value instead of asking the environment for it.
+
+## 2026-05-07 — SwiftData enum fields use raw-string backing
+
+`@Model final class AgentSession` cannot directly persist a Swift `enum` property; SwiftData's macro-generated storage requires primitive types. Pattern used: persist a `private var agentKindRaw: String` and expose a computed `var agentKind: AgentKind { get/set }` that round-trips through the raw value. Same for `SessionStatus`. The `enum` itself remains the public surface; `.rawValue` is the storage detail.
+
+## 2026-05-07 — `.gitignore` append is idempotent and preserves leading newlines
+
+`ProjectStore.appendGitignoreLine(_:at:)` reads the existing file, splits on `\n`, checks for the trimmed line, and only writes if absent. Adds a leading `\n` only when the existing file is non-empty and didn't end in one. This avoids the typical bug where a fresh-from-clone `.gitignore` ending in a non-newline last line gets concatenated mid-line.
+
 ## 2026-05-07 — Color token naming: bare names, except where they shadow SwiftUI
 
 Tokens are exposed as `Color.canvas0`, `Color.ink0`, etc. — namespaced by being on `Color`, no `coven` prefix needed. Exception: `Color.accent` was renamed to `Color.covenAccent` (and `Color.accentDim` → `Color.covenAccentDim`) because `Color.accentColor` is a system property and the visual proximity of `Color.accent` vs `Color.accentColor` is a footgun. Status tokens kept their bare names (`statusLive`, etc.) since SwiftUI has no equivalents to shadow.
