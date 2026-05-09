@@ -1,7 +1,8 @@
-build/
+node_modules
+dist
+src-tauri/target
 .DS_Store
-*.xcuserstate
-xcuserdata/
-.build/
-DerivedData/
-dist/
+*.log
+*.dmg
+tsconfig.tsbuildinfo
+.claude-flow/

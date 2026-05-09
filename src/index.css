@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/GeistVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMonoVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-surface: oklch(0.14 0.005 70);
+  --color-surface-elevated: oklch(0.18 0.005 70);
+  --color-surface-inset: oklch(0.10 0.005 70);
+  --color-surface-hover: oklch(0.22 0.005 70);
+
+  --color-text-primary: oklch(0.95 0.005 70);
+  --color-text-secondary: oklch(0.68 0.005 70);
+  --color-text-tertiary: oklch(0.45 0.005 70);
+
+  --color-separator: oklch(0.95 0 0 / 0.08);
+  --color-separator-strong: oklch(0.95 0 0 / 0.14);
+
+  --color-accent: oklch(0.95 0.005 70);
+  --color-accent-dim: oklch(0.95 0 0 / 0.12);
+  --color-accent-subtle: oklch(0.95 0 0 / 0.06);
+
+  --color-live: oklch(0.72 0.19 145);
+  --color-error: oklch(0.63 0.22 25);
+  --color-warning: oklch(0.78 0.16 85);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 200ms;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+* { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: oklch(0.95 0 0 / 0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.95 0 0 / 0.14); }
+
+::selection {
+  background: oklch(0.95 0 0 / 0.15);
+}
+
+/* ── Motion system ── */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down-fade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes onboard-circle {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes onboard-text {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) var(--ease-out-expo) both;
+}
+.animate-slide-up {
+  animation: slide-up-fade var(--duration-slow) var(--ease-out-expo) both;
+}
+.animate-slide-down {
+  animation: slide-down-fade var(--duration-slow) var(--ease-out-expo) both;
+}
+.animate-slide-right {
+  animation: slide-in-right var(--duration-slow) var(--ease-out-expo) both;
+}
+.animate-scale-in {
+  animation: scale-in var(--duration-slow) var(--ease-out-expo) both;
+}
+.animate-pulse-live {
+  animation: pulse-live 2s ease-in-out infinite;
+}
+.animate-onboard-circle {
+  animation: onboard-circle 600ms var(--ease-out-expo) both;
+}
+.animate-onboard-text {
+  animation: onboard-text 500ms var(--ease-out-expo) both;
+}
+.animate-spin-slow {
+  animation: spin-slow 1s linear infinite;
+}
+
+/* Staggered children */
+.stagger-children > * {
+  animation: stagger-in var(--duration-slow) var(--ease-out-expo) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 280ms; }
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+    transition-duration: var(--duration-fast) !important;
+  }
+}
+
+/* ── Focus ── */
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── xterm overrides ── */
+
+.xterm { padding: 8px; }
+.xterm-viewport::-webkit-scrollbar { width: 5px; }
+.xterm-viewport::-webkit-scrollbar-thumb { background: oklch(0.95 0 0 / 0.08); border-radius: 3px; }
